@@ -30,18 +30,32 @@ describe("checkApiKey middleware", () => {
     expect(next).toHaveBeenCalled();
   });
 
-  it("should call next() if API key is valid in query", () => {
+  it("should reject a valid API key sent in query", () => {
+    expect.assertions(4);
     const req = mockReq({ query: { apiKey: config.api.key } });
     const res = mockRes();
-    expect(() => checkApiKey(req, res, next)).not.toThrow();
-    expect(next).toHaveBeenCalled();
+    try {
+      checkApiKey(req, res, next);
+    } catch (err: any) {
+      expect(err).toBeInstanceOf(ErrorResponse);
+      expect(err.statusCode).toBe(StatusCodes.UNAUTHORIZED);
+      expect(err.error).toBe(ErrorCodes.INVALID_TOKEN);
+    }
+    expect(next).not.toHaveBeenCalled();
   });
 
-  it("should call next() if API key is valid in body", () => {
+  it("should reject a valid API key sent in body", () => {
+    expect.assertions(4);
     const req = mockReq({ body: { apiKey: config.api.key } });
     const res = mockRes();
-    expect(() => checkApiKey(req, res, next)).not.toThrow();
-    expect(next).toHaveBeenCalled();
+    try {
+      checkApiKey(req, res, next);
+    } catch (err: any) {
+      expect(err).toBeInstanceOf(ErrorResponse);
+      expect(err.statusCode).toBe(StatusCodes.UNAUTHORIZED);
+      expect(err.error).toBe(ErrorCodes.INVALID_TOKEN);
+    }
+    expect(next).not.toHaveBeenCalled();
   });
 
   it("should throw ErrorResponse if API key is missing", () => {

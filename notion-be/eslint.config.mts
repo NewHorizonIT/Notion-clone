@@ -7,7 +7,13 @@ import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
   ...tseslint.configs.recommended,
-  globalIgnores(["logs/*", "src/generated/*", "node_modules/*", "tests/*"]),
+  globalIgnores([
+    "logs/*",
+    "src/generated/*",
+    "node_modules/*",
+    "tests/*",
+    "dist/*",
+  ]),
   {
     files: ["**/*.ts"],
     languageOptions: {

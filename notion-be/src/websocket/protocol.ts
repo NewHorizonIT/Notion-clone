@@ -66,7 +66,6 @@ export function extractSyncPayload(raw: Buffer): Uint8Array {
   // skip syncType
   [, pos] = readVarUint(u8, pos);
   // read length
-  let len: number;
-  [len, pos] = readVarUint(u8, pos);
-  return u8.slice(pos, pos + len);
+  const [len, start] = readVarUint(u8, pos);
+  return u8.slice(start, start + len);
 }

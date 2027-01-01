@@ -1,10 +1,10 @@
 import { ErrorResponse } from "../response/response";
 
-export default async function hasAccessWorkspace(
+export default function hasAccessWorkspace(
   req: any,
   res: any,
   next: any,
-): Promise<void> {
+): void {
   if (!req.user) {
     throw new ErrorResponse({
       message: "Unauthorized",
